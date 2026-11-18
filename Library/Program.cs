@@ -1,1 +1,3 @@
-﻿Console.WriteLine("Hello, World!");
+﻿using Bibliotek;
+
+new MainMenu(Console.In, Console.Out).Run();
