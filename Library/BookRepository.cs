@@ -16,7 +16,7 @@ namespace Library
         public List<Book> GetAll()
         {
             // Tillfälligt, inte klart
-            return new List<Book>();
+            return books;
         }
     }
 }
