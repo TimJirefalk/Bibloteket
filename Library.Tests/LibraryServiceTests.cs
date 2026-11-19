@@ -28,5 +28,49 @@ namespace Library.Tests
             Assert.IsFalse(result);
             Assert.IsFalse(book.IsAvailable);
         }
+        [TestMethod]
+        public void SearchBook_ExistingBook_ReturnsBook()
+        {
+            Book bookA = new("ABC", "ISBN1234567890", true);
+            Book bookB = new("DEF", "ISBN0987654321", true);
+            BookRepo bookRepo = new();
+            bookRepo.AddBook(bookA);
+            bookRepo.AddBook(bookB);
+            LibraryService library = new();
+
+            Book result = library.SearchBook("ABC", "ISBN1234567890", bookRepo);
+
+            Assert.AreEqual(bookA.Title, result.Title);
+            Assert.AreEqual(bookA.ISBN, result.ISBN);
+        }
+        [TestMethod]
+        public void SearchBook_OnlyTitle_ReturnsBook()
+        {
+            Book bookA = new("ABC", "ISBN1234567890", true);
+            Book bookB = new("DEF", "ISBN0987654321", true);
+            BookRepo bookRepo = new();
+            bookRepo.AddBook(bookA);
+            bookRepo.AddBook(bookB);
+            LibraryService library = new();
+
+            Book result = library.SearchBook("DEF", "", bookRepo);
+
+            Assert.AreEqual(bookB.Title, result.Title);
+        }
+        [TestMethod]
+        public void SearchBook_OnlyISBN_ReturnsBook()
+        {
+            Book bookA = new("ABC", "ISBN1234567890", true);
+            Book bookB = new("DEF", "ISBN0987654321", true);
+            BookRepo bookRepo = new();
+            bookRepo.AddBook(bookA);
+            bookRepo.AddBook(bookB);
+
+            LibraryService library = new();
+
+            Book result = library.SearchBook("", "ISBN1234567890", bookRepo);
+
+            Assert.AreEqual(bookA.ISBN, result.ISBN);
+        }
     }
 }
