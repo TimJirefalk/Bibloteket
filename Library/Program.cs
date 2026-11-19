@@ -1,9 +1,3 @@
-﻿using Library;
+﻿using Bibliotek;
 
-var repository = new BookRepository();
-
-// Två exempel, ta bort senare
-
-repository.Add(new Book("Första Boken", "Författare A", "9003"));
-
-BookListView.Show(repository);
+new MainMenu(Console.In, Console.Out).Run();
