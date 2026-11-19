@@ -20,7 +20,7 @@ namespace Library
 
             foreach (Book book in books)
             {
-                Console.WriteLine($"{book.Title} | {book.Author} | {book.ISBN}");
+                Console.WriteLine($"{book.Title} | {book.Author} | {book.ISBN} | " + $"{ book.TotalCopies} | { book.AvailableCopies} | {book.BorrowedCopies}");
             }
         }
     }

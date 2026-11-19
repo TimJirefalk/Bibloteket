@@ -27,7 +27,18 @@ namespace Library.Tests
             CollectionAssert.Contains(result, book1);
             CollectionAssert.Contains(result, book2);
 
+        }
 
+        [TestMethod]
+        public void NewBook_FiveCopies_AllCopiesAreAvailable()
+        {
+            // Skapa en bok med fem exemplar.
+            var book = new Book("Första boken", "Författare A", "9780", 5);
+
+            // Kontrollera antalet exemplar.
+            Assert.AreEqual(5, book.TotalCopies);
+            Assert.AreEqual(5, book.AvailableCopies);
+            Assert.AreEqual(0, book.BorrowedCopies);
         }
 
 

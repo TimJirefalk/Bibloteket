@@ -8,14 +8,20 @@ namespace Library
     {
         public string Title { get; }
         public string Author { get; }
-        
         public string ISBN { get; }
 
-        public Book(string title, string author, string ISBN)
+        public int TotalCopies { get; }
+        public int BorrowedCopies { get; }
+
+        // Tillgängliga exemplar är "totalt" minus "Utlånade"
+        public int AvailableCopies => TotalCopies - BorrowedCopies;
+
+        public Book(string title, string author, string isbn, int totalCopies = 1)
         {
             Title = title;
             Author = author;
-            ISBN = ISBN;
+            ISBN = isbn;
+            TotalCopies = totalCopies;
         }
     }
 }
