@@ -1,6 +1,6 @@
 namespace Library
 {
-    public class Book //bara placeholder tills jag vet hur den kmr se ut sen
+    public class Book //TILLFÄLLIG KLASS FÖR ATT TESTA LIBRARYSERVICE
     {
         public string Title { get; }
         public string ISBN { get; }
