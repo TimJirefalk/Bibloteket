@@ -1,0 +1,2 @@
+﻿Första boken;Författare A;34001;4
+Andra boken;Författare B;34002;7

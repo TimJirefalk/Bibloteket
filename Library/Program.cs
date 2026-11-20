@@ -1,11 +1,22 @@
 ﻿using Bibliotek;
 using Library;
-
+using System.IO;
+using System;
 
 var repository = new BookRepository();
 
-// Tillfällig, ta bort senare
-repository.Add(
-    new Book("Första boken", "Författare A", "970019", 5));
+string filePath = Path.Combine(AppContext.BaseDirectory, "books.txt");
 
+try
+{
+    foreach (Book book in FileReader.Load(filePath))
+    {
+        repository.Add(book);
+    }
+}
+catch (Exception error) when (error is IOException)
+{
+    Console.WriteLine($"Kunde inte läsa bokfilen:");
+    return;
+}
 new MainMenu(Console.In, Console.Out, repository).Run();
