@@ -1,14 +1,22 @@
-﻿namespace Bibliotek;
+﻿using System;
+using System.IO;
+using Library;
+
+
+namespace Bibliotek;
+
 
 public class MainMenu
 {
     private readonly TextReader _input;
     private readonly TextWriter _output;
+    private readonly BookRepository _repository;
 
-    public MainMenu(TextReader input, TextWriter output)
+    public MainMenu(TextReader input, TextWriter output, BookRepository? repository = null)
     {
         _input = input;
         _output = output;
+        _repository = repository ?? new BookRepository();
     }
 
     public void Run()
@@ -28,7 +36,10 @@ public class MainMenu
             switch (choice.Trim())
             {
                 case "1":
-                    ShowFunction("Visa boklista");
+                    Booklist.Show(_repository);
+
+                    Console.WriteLine("Tryck på enter för att gå tillbaka till mennyn");
+                    _input.ReadLine();
                     break;
                 case "2":
                     ShowFunction("Sök efter bok");

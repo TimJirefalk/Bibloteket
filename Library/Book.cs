@@ -1,15 +1,27 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+
 namespace Library
 {
-    public class Book //TILLFÄLLIG KLASS FÖR ATT TESTA LIBRARYSERVICE
+    public class Book
     {
         public string Title { get; }
+        public string Author { get; }
         public string ISBN { get; }
-        public bool IsAvailable { get; set; }
-        public Book(string title, string isbn, bool isAvailable)
+
+        public int TotalCopies { get; }
+        public int BorrowedCopies { get; }
+
+        // Tillgängliga exemplar är "totalt" minus "Utlånade"
+        public int AvailableCopies => TotalCopies - BorrowedCopies;
+
+        public Book(string title, string author, string isbn, int totalCopies = 1)
         {
             Title = title;
+            Author = author;
             ISBN = isbn;
-            IsAvailable = isAvailable;
+            TotalCopies = totalCopies;
         }
     }
 }
