@@ -7,70 +7,97 @@ namespace Library.Tests
     public sealed class LibraryServiceTests
     {
         [TestMethod]
-        public void BorrowBook_AvailableBook_BecomesUnavailable()
+        public void BorrowBook_AvailableBook_DecreasesAvailableCopies()
         {
-            Book book = new("ABC", "ISDN1234567890", true); //true = boken ska finnas
+            Book book = new("ABC", "AUTHOR", "ISDN1234567890", 1); //true = boken ska finnas
             LibraryService library = new();
 
-            bool result = library.BorrowBook(book);
+            library.BorrowBook(book);
 
-            Assert.IsTrue(result);
-            Assert.IsFalse(book.IsAvailable);
+            Assert.AreEqual(0, book.AvailableCopies);
         }
         [TestMethod]
         public void BorrowBook_UnavailableBook_RemainsUnavailable()
         {
-            Book book = new("ABC", "ISBN1234567890", false); //false = boken är utlånad
+            Book book = new("ABC", "AUTHOR", "ISDN1234567890", 0);
             LibraryService library = new();
 
-            bool result = library.BorrowBook(book);
+            library.BorrowBook(book);
 
-            Assert.IsFalse(result);
-            Assert.IsFalse(book.IsAvailable);
+            Assert.AreEqual(0, book.AvailableCopies);
         }
         [TestMethod]
-        public void SearchBook_ExistingBook_ReturnsBook()
+        public void ReturnBook_ReturnsBook_IncreasesAvailableCopies()
         {
-            Book bookA = new("ABC", "ISBN1234567890", true);
-            Book bookB = new("DEF", "ISBN0987654321", true);
-            BookRepo bookRepo = new();
-            bookRepo.AddBook(bookA);
-            bookRepo.AddBook(bookB);
+            Book book = new("ABC", "AUTHOR", "ISDN1234567890", 1);
             LibraryService library = new();
 
-            Book result = library.SearchBook("ABC", "ISBN1234567890", bookRepo);
+            library.ReturnBook(book);
 
-            Assert.AreEqual(bookA.Title, result.Title);
-            Assert.AreEqual(bookA.ISBN, result.ISBN);
+            Assert.AreEqual(2, book.AvailableCopies);
         }
         [TestMethod]
-        public void SearchBook_OnlyTitle_ReturnsBook()
+        public void LoanService_BorrowBook_ReturnsSuccessMessage()
         {
-            Book bookA = new("ABC", "ISBN1234567890", true);
-            Book bookB = new("DEF", "ISBN0987654321", true);
-            BookRepo bookRepo = new();
-            bookRepo.AddBook(bookA);
-            bookRepo.AddBook(bookB);
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 1);
+            BookRepository bookRepository = new();
+            bookRepository.Add(book);
             LibraryService library = new();
 
-            Book result = library.SearchBook("DEF", "", bookRepo);
+            string result = library.LoanService("ABC", bookRepository, true);
 
-            Assert.AreEqual(bookB.Title, result.Title);
+            Assert.AreEqual("Du har lånat boken: ABC", result);
         }
         [TestMethod]
-        public void SearchBook_OnlyISBN_ReturnsBook()
+        public void LoanService_ReturnBook_ReturnsSuccessMessage()
         {
-            Book bookA = new("ABC", "ISBN1234567890", true);
-            Book bookB = new("DEF", "ISBN0987654321", true);
-            BookRepo bookRepo = new();
-            bookRepo.AddBook(bookA);
-            bookRepo.AddBook(bookB);
-
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 1);
+            BookRepository bookRepository = new();
+            bookRepository.Add(book);
             LibraryService library = new();
 
-            Book result = library.SearchBook("", "ISBN1234567890", bookRepo);
+            string result = library.LoanService("ABC", bookRepository, false);
 
-            Assert.AreEqual(bookA.ISBN, result.ISBN);
+            Assert.AreEqual("Du har lämnat tillbaka boken: ABC", result);
+        }
+        [TestMethod]
+        public void LoanService_BookNotFound_ReturnsErrorMessage()
+        {
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 1);
+            BookRepository bookRepository = new();
+            bookRepository.Add(book);
+            LibraryService library = new();
+
+            string result = library.LoanService("XYZ", bookRepository, true);
+
+            Assert.AreEqual("Boken finns inte i biblioteket.", result);
+        }
+        [TestMethod]
+        public void LoanService_BorrowWithISBN_ReturnsSuccessMessage()
+        {
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 1);
+            BookRepository bookRepository = new();
+            bookRepository.Add(book);
+            LibraryService library = new();
+
+            string result = library.LoanService("ISBN1234567890", bookRepository, true);
+
+            Assert.AreEqual("Du har lånat boken: ABC", result);
+        }
+        [TestMethod]
+        public void LoanService_BorrowBookLateInList_ReturnsSuccessMessage()
+        {
+            Book bookA = new("ABC", "AUTHOR", "ISBN1234567890", 1);
+            Book bookB = new("DEF", "AUTHOR", "ISBN0987654321", 1);
+            Book bookC = new("GHI", "AUTHOR", "ISBN5678901234", 1);
+            BookRepository bookRepository = new();
+            bookRepository.Add(bookA);
+            bookRepository.Add(bookB);
+            bookRepository.Add(bookC);
+
+            LibraryService library = new();
+            string result = library.LoanService("GHI", bookRepository, true);
+            Assert.AreEqual("Du har lånat boken: GHI", result);
         }
     }
 }
