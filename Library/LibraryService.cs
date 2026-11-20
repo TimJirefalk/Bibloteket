@@ -2,7 +2,7 @@ namespace Library
 {
     public class LibraryService
     {
-        public string BorrowBook(Book book)
+        private string BorrowBook(Book book)
         {
             if (book.AvailableCopies > 0)
             {
@@ -15,7 +15,7 @@ namespace Library
             }
         }
 
-        public string ReturnBook(Book book)
+        private string ReturnBook(Book book)
         {
             book.BorrowedCopies--;
             return "Du har lämnat tillbaka boken: " + book.Title;

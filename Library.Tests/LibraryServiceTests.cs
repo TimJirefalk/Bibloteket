@@ -9,30 +9,36 @@ namespace Library.Tests
         [TestMethod]
         public void BorrowBook_AvailableBook_DecreasesAvailableCopies()
         {
-            Book book = new("ABC", "AUTHOR", "ISDN1234567890", 1); //true = boken ska finnas
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 1);
             LibraryService library = new();
+            BookRepository bookRepo = new();
+            bookRepo.Add(book);
 
-            library.BorrowBook(book);
+            library.LoanService("ABC", bookRepo, true);
 
             Assert.AreEqual(0, book.AvailableCopies);
         }
         [TestMethod]
-        public void BorrowBook_UnavailableBook_RemainsUnavailable()
+        public void LoanService_BorrowBook_UnavailableBook_RemainsUnavailable()
         {
-            Book book = new("ABC", "AUTHOR", "ISDN1234567890", 0);
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 0);
             LibraryService library = new();
+            BookRepository bookRepo = new();
+            bookRepo.Add(book);
 
-            library.BorrowBook(book);
+            library.LoanService("ABC", bookRepo, true);
 
             Assert.AreEqual(0, book.AvailableCopies);
         }
         [TestMethod]
-        public void ReturnBook_ReturnsBook_IncreasesAvailableCopies()
+        public void LoanService_ReturnBook_IncreasesAvailableCopies()
         {
-            Book book = new("ABC", "AUTHOR", "ISDN1234567890", 1);
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 1);
             LibraryService library = new();
+            BookRepository bookRepo = new();
+            bookRepo.Add(book);
 
-            library.ReturnBook(book);
+            library.LoanService("ABC", bookRepo, false);
 
             Assert.AreEqual(2, book.AvailableCopies);
         }
