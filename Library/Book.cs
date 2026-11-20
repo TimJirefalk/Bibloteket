@@ -11,7 +11,7 @@ namespace Library
         public string ISBN { get; }
 
         public int TotalCopies { get; }
-        public int BorrowedCopies { get; }
+        public int BorrowedCopies { get; set; }
 
         // Tillgängliga exemplar är "totalt" minus "Utlånade"
         public int AvailableCopies => TotalCopies - BorrowedCopies;
