@@ -20,6 +20,10 @@ namespace Library
         {
             BorrowedCopies++;
         }
+        public void Return()
+        {
+            BorrowedCopies--;
+        }
 
         public Book(string title, string author, string isbn, int totalCopies = 1)
         {
