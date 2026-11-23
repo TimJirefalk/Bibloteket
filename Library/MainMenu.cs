@@ -51,9 +51,14 @@ public class MainMenu
                     ShowFunction("Återlämna bok");
                     break;
                 case "5":
+                    BorrowedBooksList.Show(_repository);
+                    break;
+
+                case "6":
                     _output.WriteLine("Hej då!");
                     running = false;
                     break;
+
                 default:
                     _output.WriteLine("Ogiltigt val, försök igen.");
                     break;
@@ -71,8 +76,8 @@ public class MainMenu
         _output.WriteLine("2. Sök efter bok");
         _output.WriteLine("3. Låna bok");
         _output.WriteLine("4. Återlämna bok");
-        _output.WriteLine("5. Avsluta");
-        _output.WriteLine("");
+        _output.WriteLine("5. Visa utlånade böcker");
+        _output.WriteLine("6. Avsluta");
         _output.Write("Välj: ");
     }
 
