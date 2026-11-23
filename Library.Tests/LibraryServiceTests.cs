@@ -4,12 +4,12 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace Library.TestsMS
 {
     [TestClass]
-    public sealed class LibraryServiceTests //token ändring för github
+    public sealed class LibraryServiceTests
     {
         [TestMethod]
         public void BorrowBook_AvailableBook_DecreasesAvailableCopies()
         {
-            Book book = new("ABC", "Unknown", "ISBN1234567890", 1);
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 1);
             LibraryService library = new();
             BookRepository bookRepo = new();
             bookRepo.Add(book);
@@ -21,7 +21,7 @@ namespace Library.TestsMS
         [TestMethod]
         public void LoanService_BorrowBook_UnavailableBook_RemainsUnavailable()
         {
-            Book book = new("ABC", "Unknown", "ISBN1234567890", 0);
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 0);
             LibraryService library = new();
             BookRepository bookRepo = new();
             bookRepo.Add(book);
@@ -33,11 +33,7 @@ namespace Library.TestsMS
         [TestMethod]
         public void LoanService_ReturnBook_IncreasesAvailableCopies()
         {
-            Book bookA = new("ABC", "Unknown", "ISBN1234567890", 1);
-            Book bookB = new("DEF", "Unknown", "ISBN0987654321", 1);
-            BookRepo bookRepo = new();
-            bookRepo.AddBook(bookA);
-            bookRepo.AddBook(bookB);
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 1);
             LibraryService library = new();
             BookRepository bookRepo = new();
             bookRepo.Add(book);
@@ -49,11 +45,9 @@ namespace Library.TestsMS
         [TestMethod]
         public void LoanService_BorrowBook_ReturnsSuccessMessage()
         {
-            Book bookA = new("ABC", "Unknown", "ISBN1234567890", 1);
-            Book bookB = new("DEF", "Unknown", "ISBN0987654321", 1);
-            BookRepo bookRepo = new();
-            bookRepo.AddBook(bookA);
-            bookRepo.AddBook(bookB);
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 1);
+            BookRepository bookRepository = new();
+            bookRepository.Add(book);
             LibraryService library = new();
 
             string result = library.LoanService("ABC", bookRepository, true);
@@ -63,11 +57,24 @@ namespace Library.TestsMS
         [TestMethod]
         public void LoanService_ReturnBook_ReturnsSuccessMessage()
         {
-            Book bookA = new("ABC", "Unknown", "ISBN1234567890");
-            Book bookB = new("DEF", "Unknown", "ISBN0987654321");
-            BookRepo bookRepo = new();
-            bookRepo.AddBook(bookA);
-            bookRepo.AddBook(bookB);
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 1);
+            BookRepository bookRepository = new();
+            bookRepository.Add(book);
+            LibraryService library = new();
+
+            string result = library.LoanService("ABC", bookRepository, false);
+
+            Assert.AreEqual("Du har lämnat tillbaka boken: ABC", result);
+        }
+        [TestMethod]
+        public void LoanService_BookNotFound_ReturnsErrorMessage()
+        {
+            Book book = new("ABC", "AUTHOR", "ISBN1234567890", 1);
+            BookRepository bookRepository = new();
+            bookRepository.Add(book);
+            LibraryService library = new();
+
+            string result = library.LoanService("XYZ", bookRepository, true);
 
             Assert.AreEqual("Boken finns inte i biblioteket.", result);
         }
