@@ -6,8 +6,12 @@ namespace Library
         {
             if (book.AvailableCopies > 0)
             {
-                book.Borrow();
-                return true;
+                book.Borrow;
+                return "Du har lånat boken: " + book.Title;
+            }
+            else
+            {
+                return "Tyvärr, boken är utlånad.";
             }
         }
 

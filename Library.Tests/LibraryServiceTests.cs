@@ -4,7 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace Library.TestsMS
 {
     [TestClass]
-    public sealed class LibraryServiceTests
+    public sealed class LibraryServiceTests //token ändring för github
     {
         [TestMethod]
         public void BorrowBook_AvailableBook_DecreasesAvailableCopies()
