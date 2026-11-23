@@ -2,26 +2,35 @@ namespace Library
 {
     public class LibraryService
     {
-        public bool BorrowBook(Book book)
+        private string BorrowBook(Book book)
         {
-            if (book.IsAvailable)
+            if (book.AvailableCopies > 0)
             {
                 book.Borrow();
                 return true;
             }
-            return false;
         }
 
-        public Book SearchBook(string title, string isbn, BookRepo bookList)
+        private string ReturnBook(Book book)
+        {
+            book.BorrowedCopies--;
+            return "Du har lämnat tillbaka boken: " + book.Title;
+        }
+
+        public string LoanService(string input, BookRepository bookList, bool borrow)
         {
             foreach (var book in bookList.GetAll())
             {
-                if (book.Title == title || book.ISBN == isbn)
+                if ((book.Title == input || book.ISBN == input) && borrow)
                 {
-                    return book;
+                    return BorrowBook(book);
+                }
+                else if ((book.Title == input || book.ISBN == input) && !borrow)
+                {
+                    return ReturnBook(book);
                 }
             }
-            return null; //fixa detta sen
+            return "Boken finns inte i biblioteket.";
         }
     }
 }
