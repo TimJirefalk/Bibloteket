@@ -11,10 +11,15 @@ namespace Library
         public string ISBN { get; }
 
         public int TotalCopies { get; }
-        public int BorrowedCopies { get; set; }
+        public int BorrowedCopies { get; private set; }
 
         // Tillgängliga exemplar är "totalt" minus "Utlånade"
         public int AvailableCopies => TotalCopies - BorrowedCopies;
+        public bool IsAvailable => AvailableCopies > 0;
+        public void Borrow()
+        {
+            BorrowedCopies++;
+        }
 
         public Book(string title, string author, string isbn, int totalCopies = 1)
         {
