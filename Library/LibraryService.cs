@@ -6,7 +6,7 @@ namespace Library
         {
             if (book.AvailableCopies > 0)
             {
-                book.BorrowedCopies++;
+                book.Borrow;
                 return "Du har lånat boken: " + book.Title;
             }
             else
