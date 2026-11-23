@@ -1,8 +1,8 @@
-﻿namespace Bibliotek;
-
-public class SearchBook
+﻿namespace Library
 {
-    public static void Show(BookRepository repository)
+    public class SearchBook
+    {
+        public static void Show(BookRepository repository)
     {
         Console.WriteLine("Sök på titel, författare eller ISBN:");
         string search = Console.ReadLine() ?? "";
@@ -39,9 +39,10 @@ public class SearchBook
             }
         }
 
-        if (!found)
-        {
-            Console.WriteLine("Ingen bok hittades.");
+            if (!found)
+            {
+                Console.WriteLine("Ingen bok hittades.");
+            }
         }
     }
 }

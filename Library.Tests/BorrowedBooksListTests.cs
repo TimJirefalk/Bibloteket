@@ -44,7 +44,7 @@ public class BorrowedBooksListTests
         }
         finally
         {
-            Console.SetOut(output)v;
+            Console.SetOut(output);
         }
     }
 }

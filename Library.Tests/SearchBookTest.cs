@@ -6,6 +6,7 @@ using System.IO;
 
 namespace Library.TestsMS;
 
+[DoNotParallelize]
 [TestClass]
 public class SearchBookTests
 {
