@@ -1,7 +1,7 @@
 using Library;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Library.Tests
+namespace Library.TestsMS
 {
     [TestClass]
     public sealed class LibraryServiceTests
