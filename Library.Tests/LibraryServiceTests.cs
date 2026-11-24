@@ -31,16 +31,17 @@ namespace Library.TestsMS
             Assert.AreEqual(0, book.AvailableCopies);
         }
         [TestMethod]
-        public void LoanService_ReturnBook_IncreasesAvailableCopies()
+        public void LoanService_BorrowAndReturnBook_CopiesStayTheSame()
         {
             Book book = new("ABC", "AUTHOR", "ISBN1234567890", 1);
             LibraryService library = new();
             BookRepository bookRepo = new();
             bookRepo.Add(book);
+            book.Borrow(); //låtsas att ett ex är lånat
 
             library.LoanService("ABC", bookRepo, false);
 
-            Assert.AreEqual(2, book.AvailableCopies);
+            Assert.AreEqual(1, book.AvailableCopies);
         }
         [TestMethod]
         public void LoanService_BorrowBook_ReturnsSuccessMessage()
@@ -61,6 +62,7 @@ namespace Library.TestsMS
             BookRepository bookRepository = new();
             bookRepository.Add(book);
             LibraryService library = new();
+            book.Borrow();
 
             string result = library.LoanService("ABC", bookRepository, false);
 

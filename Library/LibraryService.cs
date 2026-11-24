@@ -17,8 +17,15 @@ namespace Library
 
         private string ReturnBook(Book book)
         {
-            book.Return();
-            return "Du har lämnat tillbaka boken: " + book.Title;
+            if (book.BorrowedCopies == 0)
+            {
+                return "Du kan inte lämna tillbaka boken: " + book.Title + " eftersom den inte är utlånad.";
+            }
+            else
+            {
+                book.Return();
+                return "Du har lämnat tillbaka boken: " + book.Title;
+            }
         }
 
         public string LoanService(string input, BookRepository bookList, bool borrow)
