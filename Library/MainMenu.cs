@@ -1,14 +1,22 @@
-﻿namespace Bibliotek;
+﻿using System;
+using System.IO;
+using Library;
+
+
+namespace Bibliotek;
+
 
 public class MainMenu
 {
     private readonly TextReader _input;
     private readonly TextWriter _output;
+    private readonly BookRepository _repository;
 
-    public MainMenu(TextReader input, TextWriter output)
+    public MainMenu(TextReader input, TextWriter output, BookRepository? repository = null)
     {
         _input = input;
         _output = output;
+        _repository = repository ?? new BookRepository();
     }
 
     public void Run()
@@ -28,10 +36,13 @@ public class MainMenu
             switch (choice.Trim())
             {
                 case "1":
-                    ShowFunction("Visa boklista");
+                    Booklist.Show(_repository);
+
+                    Console.WriteLine("Tryck på enter för att gå tillbaka till mennyn");
+                    _input.ReadLine();
                     break;
                 case "2":
-                    ShowFunction("Sök efter bok");
+                    SearchBook.Show(_repository);
                     break;
                 case "3":
                     ShowFunction("Låna bok");
@@ -40,9 +51,14 @@ public class MainMenu
                     ShowFunction("Återlämna bok");
                     break;
                 case "5":
+                    BorrowedBooksList.Show(_repository);
+                    break;
+
+                case "6":
                     _output.WriteLine("Hej då!");
                     running = false;
                     break;
+
                 default:
                     _output.WriteLine("Ogiltigt val, försök igen.");
                     break;
@@ -60,8 +76,8 @@ public class MainMenu
         _output.WriteLine("2. Sök efter bok");
         _output.WriteLine("3. Låna bok");
         _output.WriteLine("4. Återlämna bok");
-        _output.WriteLine("5. Avsluta");
-        _output.WriteLine("");
+        _output.WriteLine("5. Visa utlånade böcker");
+        _output.WriteLine("6. Avsluta");
         _output.Write("Välj: ");
     }
 
