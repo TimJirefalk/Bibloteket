@@ -10,19 +10,35 @@ namespace Library.TestsMS
     [TestClass]
     public sealed class MainMenuLoanServiceTests
     {
+
         [TestMethod]
         public void MainMenuLoanService_ReturningBook_IncreasesAvailableBooks()
         {
             Book book = new("ABC", "AUTHOR", "ISBN1234567890", 3);
+
+            book.Borrow();
+
             BookRepository bookRepository = new();
             bookRepository.Add(book);
+
             LibraryService libraryService = new();
-            using StringReader input = new("4\nABC");
-            MainMenu mainMenu = new(input, Console.Out, bookRepository, libraryService);
+
+            using StringReader input = new("4\nABC\n\n6\n");
+
+            using StringWriter output = new();
+
+            MainMenu mainMenu = new(
+                input,
+                output,
+                bookRepository,
+                libraryService);
+
             mainMenu.Run();
-            
-            Assert.AreEqual(4, book.AvailableCopies);
+
+            Assert.AreEqual(3, book.AvailableCopies);
+            Assert.AreEqual(0, book.BorrowedCopies);
         }
+
         [TestMethod]
         public void MainMenuLoanService_BorrowingBook_DecreasesAvailableBooks()
         {

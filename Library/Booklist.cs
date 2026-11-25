@@ -16,11 +16,19 @@ namespace Library
                 return;
             }
 
-            Console.WriteLine("Titel | Författare | ISBN");
+            Console.WriteLine("==============================================================");
+            Console.WriteLine("                         BOKLISTA");
+            Console.WriteLine("==============================================================");
+
+            Console.WriteLine(
+        $"{"Titel",-30} {"Författare",-22} {"ISBN",-8} {"Totalt",-8} {"Lediga",-8} {"Utlånade",-8}");
+
+            Console.WriteLine("--------------------------------------------------------------");
 
             foreach (Book book in books)
             {
-                Console.WriteLine($"{book.Title} | {book.Author} | {book.ISBN} | " + $"{ book.TotalCopies} | { book.AvailableCopies} | {book.BorrowedCopies}");
+                Console.WriteLine(
+                    $"{book.Title,-30} {book.Author,-22} {book.ISBN,-8} {book.TotalCopies,-8} {book.AvailableCopies,-8} {book.BorrowedCopies,-8}");
             }
         }
     }

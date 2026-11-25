@@ -4,20 +4,25 @@ namespace Library
     {
         private string BorrowBook(Book book)
         {
-            if (book.AvailableCopies > 0)
-            {
-                book.Borrow();
-                return "Du har lånat boken: " + book.Title;
-            }
-            else
+            if (!book.IsAvailable)
             {
                 return "Tyvärr, boken är utlånad.";
             }
+
+            book.Borrow();
+
+            return "Du har lånat boken: " + book.Title;
         }
 
         private string ReturnBook(Book book)
         {
+            if (book.BorrowedCopies <= 0)
+            {
+                return "Det finns inga utlånade exemplar av boken.";
+            }
+
             book.Return();
+
             return "Du har lämnat tillbaka boken: " + book.Title;
         }
 
@@ -25,15 +30,18 @@ namespace Library
         {
             foreach (var book in bookList.GetAll())
             {
-                if ((book.Title == input || book.ISBN == input) && borrow)
+                if (book.Title.Equals(input, System.StringComparison.OrdinalIgnoreCase)
+                    || book.ISBN == input)
                 {
-                    return BorrowBook(book);
-                }
-                else if ((book.Title == input || book.ISBN == input) && !borrow)
-                {
+                    if (borrow)
+                    {
+                        return BorrowBook(book);
+                    }
+
                     return ReturnBook(book);
                 }
             }
+
             return "Boken finns inte i biblioteket.";
         }
     }
