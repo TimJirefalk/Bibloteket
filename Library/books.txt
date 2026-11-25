@@ -1,2 +1,10 @@
-﻿Första boken;Författare A;34001;4
-Andra boken;Författare B;34002;7
+﻿Harry Potter och de vises sten;J.K. Rowling;34003;5
+Sagan om ringen;J.R.R. Tolkien;34004;8
+1984;George Orwell;34005;3
+The Great Gatsby;F. Scott Fitzgerald;34006;6
+To Kill a Mockingbird;Harper Lee;34007;4
+The Hobbit;J.R.R. Tolkien;34008;9
+En man som heter Ove;Fredrik Backman;34009;7
+Män som hatar kvinnor;Stieg Larsson;34010;5
+The Catcher in the Rye;J.D. Salinger;34011;2
+Pippi Långstrump;Astrid Lindgren;34012;6
