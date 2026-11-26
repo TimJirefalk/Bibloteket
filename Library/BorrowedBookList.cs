@@ -4,7 +4,7 @@
     {
         public static void Show(BookRepository repository)
         {
-            bool found = false;
+           
 
             Console.WriteLine("Utlånade böcker:");
             int totalBorrowed = 0;
@@ -20,12 +20,12 @@
                         + book.BorrowedCopies);
 
                     Console.WriteLine();
-                    found = true;
+                   
                     totalBorrowed += book.BorrowedCopies;
                 }
             }
 
-            if (!found)
+            if (totalBorrowed == 0)
             {
                 Console.WriteLine("Inga utlånade böcker.");
             }
