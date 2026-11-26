@@ -29,6 +29,20 @@ public class BorrowedBooksListTests
 
         Assert.IsFalse(result.Contains("Harry Potter"));
     }
+    [TestMethod]
+    public void TotalBorrowedCopiesIsCorrect()
+    {
+        BookRepository repository = new BookRepository();
+
+        Book book = new Book("Harry Potter", "Rowling", "123");
+        repository.Add(book);
+
+        book.Borrow();
+
+        string result = RunList(repository);
+
+        Assert.IsTrue(result.Contains("Totalt utlånade exemplar: 1"));
+    }
 
     private string RunList(BookRepository repository)
     {
