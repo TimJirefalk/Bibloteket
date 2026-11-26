@@ -7,6 +7,7 @@
             bool found = false;
 
             Console.WriteLine("Utlånade böcker:");
+            int totalBorrowed = 0;
 
             foreach (Book book in repository.GetAll())
             {
@@ -20,6 +21,7 @@
 
                     Console.WriteLine();
                     found = true;
+                    totalBorrowed += book.BorrowedCopies;
                 }
             }
 
@@ -27,6 +29,7 @@
             {
                 Console.WriteLine("Inga utlånade böcker.");
             }
+            Console.WriteLine("Totalt utlånade exemplar: " + totalBorrowed);
         }
     }
 }
